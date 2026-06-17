@@ -10,7 +10,7 @@ import(
 )
 
 importFrom("stats", "aov", "cor", "na.omit", "pchisq", "pf", "pnorm",
-           "qf", "qnorm", "sd", "var")
+               "qf", "qnorm", "sd", "var")
 
-S3method(print, icclist)
 S3method(print, irrlist)
+S3method(print, icclist)

@@ -9,7 +9,12 @@ function(ratings, tolerance=0) {
     coeff <- 100*sum(rangetab<=tolerance)/ns
   }
   else {
-    rangetab <- as.numeric(sapply(apply(ratings,1,table),length))
+    uniqueval <- apply(ratings,1,unique)
+    if (is.matrix(uniqueval)) {
+      rangetab <- rep(nrow(uniqueval),ncol(uniqueval))
+    } else {
+      rangetab <- sapply(uniqueval,length)
+    }
     coeff <- 100*(sum(rangetab==1)/ns)
     tolerance <- 0
   }

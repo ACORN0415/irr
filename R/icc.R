@@ -66,19 +66,19 @@ function(ratings, model = c("oneway", "twoway"), type = c("consistency", "agreem
 
 				a <- (nr*r0)/(ns*(1-r0))
 				b <- 1+(nr*r0*(ns-1))/(ns*(1-r0))
-				#v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
+				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
 
 				Fvalue <- MSr/(a*MSc+b*MSe)
-
-				a <- (nr*coeff)/(ns*(1-coeff))
-				b <- 1+(nr*coeff*(ns-1))/(ns*(1-coeff))
-				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
 
 			  df1     <- ns-1
 			  df2     <- v
 			  p.value <- pf(Fvalue, df1, df2, lower.tail=FALSE)
 
 			  #confidence interval (McGraw & Wong, 1996)
+				a <- (nr*coeff)/(ns*(1-coeff))
+				b <- 1+(nr*coeff*(ns-1))/(ns*(1-coeff))
+				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
+				
 				FL <- qf(1-alpha/2, ns-1, v)
 			  FU <- qf(1-alpha/2, v, ns-1)
 			  lbound <- (ns*(MSr-FL*MSe))/(FL*(nr*MSc+(nr*ns-nr-ns)*MSe)+ns*MSr)
@@ -127,19 +127,19 @@ function(ratings, model = c("oneway", "twoway"), type = c("consistency", "agreem
 
 				a <- r0/(ns*(1-r0))
 				b <- 1+(r0*(ns-1))/(ns*(1-r0))
-				#v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
+				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
 
 				Fvalue <- MSr/(a*MSc+b*MSe)
-
-				a <- (nr*coeff)/(ns*(1-coeff))
-				b <- 1+(nr*coeff*(ns-1))/(ns*(1-coeff))
-				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
 
 			  df1    <- ns-1
 			  df2    <- v
 			  p.value <- pf(Fvalue, df1, df2, lower.tail=FALSE)
 
 			  #confidence interval (McGraw & Wong, 1996)
+				a <- (nr*coeff)/(ns*(1-coeff))
+				b <- 1+(nr*coeff*(ns-1))/(ns*(1-coeff))
+				v <- (a*MSc+b*MSe)^2/((a*MSc)^2/(nr-1)+(b*MSe)^2/((ns-1)*(nr-1)))
+				
 				FL <- qf(1-alpha/2, ns-1, v)
 			  FU <- qf(1-alpha/2, v, ns-1)
 			  lbound <- (ns*(MSr-FL*MSe))/(FL*(MSc-MSe)+ns*MSr)

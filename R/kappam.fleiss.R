@@ -1,15 +1,29 @@
 "kappam.fleiss" <-
 function(ratings, exact = FALSE, detail = FALSE) {
-	ratings <- as.matrix(na.omit(ratings))
-
+	# Omit missing data
+	ratings <- ratings[apply(is.na(ratings),1,sum)==0,]
+	
 	ns <- nrow(ratings)
 	nr <- ncol(ratings)
 
-	#Build table
-	lev <- levels(as.factor(ratings))
+	# Find unique levels
+	lev <- character()
+	for (i in 1:nr) {
+		if (is.factor(ratings[,i])) {
+			lev <- c(lev, levels(ratings[,i]))
+		} else {
+			lev <- c(lev, levels(as.factor(ratings[,i])))
+		} 
+	}
+	
+	lev <- unique(lev)
 
 	for (i in 1:ns) {
-		frow <- factor(ratings[i,],levels=lev)
+		ratingsrow <- character()
+		for (j in 1:nr) {
+			ratingsrow <- c(ratingsrow,as.character(ratings[i,j]))
+		}
+		frow <- factor(ratingsrow,levels=lev)
 
 		if (i==1)
 			ttab <- as.numeric(table(frow))

@@ -1,6 +1,7 @@
 "kappam.light" <-
 function(ratings) {
-	ratings <- as.matrix(na.omit(ratings))
+	# Omit missing data
+	ratings <- ratings[apply(is.na(ratings),1,sum)==0,]
 
 	ns <- nrow(ratings)
 	nr <- ncol(ratings)
@@ -14,8 +15,18 @@ function(ratings) {
   value <- mean(kappas)
 
   #Variance & Computation of p-value
-  lev    <- levels(as.factor(ratings))
-  levlen <- length(levels(as.factor(ratings)))
+	# Find unique levels
+	lev <- character()
+	for (i in 1:nr) {
+		if (is.factor(ratings[,i])) {
+			lev <- c(lev, levels(ratings[,i]))
+		} else {
+			lev <- c(lev, levels(as.factor(ratings[,i])))
+		} 
+	}
+	
+	lev <- unique(lev)
+	levlen <- length(lev)
 
   for (nri in 1:(nr-1))
     for (nrj in (nri+1):nr) {
