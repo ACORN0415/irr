@@ -9,6 +9,8 @@ import(
   lpSolve
 )
 
+useDynLib(irr)
+
 importFrom("stats", "aov", "cor", "na.omit", "pchisq", "pf", "pnorm",
                "qf", "qnorm", "sd", "var")
 

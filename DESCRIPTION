@@ -1,5 +1,6 @@
 Package: irr
 Version: 0.85
+NeedsCompilation: yes
 Date: 2026-06-15
 Title: Various Coefficients of Interrater Reliability and Agreement
 Authors@R: c(person(given = "Matthias", family = "Gamer", role = c("aut", "cre"), email = "matthias.gamer@uni-wuerzburg.de"),

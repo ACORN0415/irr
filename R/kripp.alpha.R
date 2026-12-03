@@ -6,19 +6,33 @@ if(missing(x))
  coincidence.matrix<-function(x) {
   levx<-(levels(as.factor(x)))
   nval<-length(levx)
-  cm<-matrix(rep(0, nval * nval), nrow = nval)
   dimx<-dim(x)
   vn<-function(datavec) sum(!is.na(datavec))
   if(any(is.na(x))) mc<-apply(x, 2, vn) - 1
   else mc<-rep(1, dimx[2])
-  for(col in 1:dimx[2]) {
-   for(i1 in 1:(dimx[1] - 1)) {
-    for(i2 in (i1 + 1):dimx[1]) {
-     if(!is.na(x[i1, col]) && !is.na(x[i2, col])) {
-      index1<-which(levx == x[i1, col])
-      index2<-which(levx == x[i2, col])
-      cm[index1, index2]<-cm[index1,index2] + (1 + (index1 == index2))/mc[col]
-      if(index1 != index2) cm[index2,index1]<-cm[index1,index2]
+  if (is.matrix(x) && is.null(attr(x, "class")) &&
+      typeof(x) %in% c("integer", "double", "logical", "character") &&
+      dimx[1] >= 2L && dimx[2] >= 1L && nval >= 1L &&
+      !anyDuplicated(levx)) {
+   indices <- match(x, levx)
+   indices[is.na(x)] <- NA_integer_
+   if (!any(is.na(indices) & !is.na(x)))
+    cm <- .Call("irr_coincidence", indices, dimx[1L], nval, as.double(mc),
+                PACKAGE = "irr")
+   else
+    cm <- NULL
+  } else cm <- NULL
+  if (is.null(cm)) {
+   cm <- matrix(rep(0, nval * nval), nrow = nval)
+   for(col in 1:dimx[2]) {
+    for(i1 in 1:(dimx[1] - 1)) {
+     for(i2 in (i1 + 1):dimx[1]) {
+      if(!is.na(x[i1, col]) && !is.na(x[i2, col])) {
+       index1<-which(levx == x[i1, col])
+       index2<-which(levx == x[i2, col])
+       cm[index1, index2]<-cm[index1,index2] + (1 + (index1 == index2))/mc[col]
+       if(index1 != index2) cm[index2,index1]<-cm[index1,index2]
+      }
      }
     }
    }
