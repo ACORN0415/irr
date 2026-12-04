@@ -1,5 +1,7 @@
 # irr
 
+[한국어](README.ko.md)
+
 ## Performance work in this fork
 
 Based on the CRAN Git mirror of irr 0.85. The native loop keeps the original accumulation order and coincidence weights. In R, call `irr::kripp.alpha(x, method = "ordinal")` as usual.
@@ -34,4 +36,4 @@ Results matched in all 3 cases. Equality checks cover return values, attributes 
 
 Unit-weight coincidence contributions reuse per-category counts. The ordinal disagreement stage now runs in quadratic time in the number of categories. On the 180-category ordinal case, the first modification took 76.6 ms and the expanded path took 1.41 ms with identical results.
 
-[Project benchmarks](https://github.com/ACORN0415/r-package-performance#확장-검증)
+[Project benchmarks](https://github.com/ACORN0415/r-package-performance#expanded-validation)
