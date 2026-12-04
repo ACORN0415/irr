@@ -48,33 +48,13 @@ if(missing(x))
  ka$data.level<-method
  dimcm<-dim(ka$cm)
  utcm<-as.vector(ka$cm[upper.tri(ka$cm)])
- diagcm<-diag(ka$cm)
- occ<-sum(diagcm)
  nc<-apply(ka$cm,1,sum)
- ncnc<-sum(nc * (nc - 1))
  dv<-as.numeric(ka$data.values)
- diff2<-rep(0,length(utcm))
- ncnk<-rep(0,length(utcm))
- ck<-1
  if (dimcm[2]<2) ka$value<-1.0
  else {
-  for(k in 2:dimcm[2]) {
-   for(c in 1:(k-1)) {
-    ncnk[ck]<-nc[c] * nc[k]
-    if(match(method[1],"nominal",0)) diff2[ck]<-1
-    if(match(method[1],"ordinal",0)) {
-     diff2[ck]<-nc[c]/2
-     if(k > (c+1)) 
-      for(g in (c+1):(k-1)) diff2[ck]<-diff2[ck] + nc[g]
-     diff2[ck]<-diff2[ck]+nc[k]/2
-     diff2[ck]<-diff2[ck]^2
-    }
-    if(match(method[1],"interval",0)) diff2[ck]<-(dv[c]-dv[k])^2
-    if(match(method[1],"ratio",0)) diff2[ck]<-(dv[c]-dv[k])^2/(dv[c]+dv[k])^2
-    ck<-ck+1
-   }
-  }
-  ka$value<-1-(ka$nmatchval-1)*sum(utcm*diff2)/sum(ncnk*diff2)
+  kind <- match(method, c("nominal", "ordinal", "interval", "ratio"))
+  terms <- .Call("irr_disagreement", as.double(nc), dv, kind, PACKAGE = "irr")
+  ka$value<-1-(ka$nmatchval-1)*sum(utcm*terms[[2L]])/sum(terms[[1L]]*terms[[2L]])
  }
  return(ka)
 }

@@ -29,3 +29,9 @@ Times cover the whole alpha calculation, including preparation of the coincidenc
 
 Results matched in all 3 cases. Equality checks cover return values, attributes and warning messages. Numeric comparisons allow a relative tolerance of 1e-12 when values are not identical.
 <!-- fork-validation: end -->
+
+## Expanded optimization
+
+Unit-weight coincidence contributions reuse per-category counts. The ordinal disagreement stage now runs in quadratic time in the number of categories. On the 180-category ordinal case, the first modification took 76.6 ms and the expanded path took 1.41 ms with identical results.
+
+[Project benchmarks](https://github.com/ACORN0415/r-package-performance#확장-검증)
